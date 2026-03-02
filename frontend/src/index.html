@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CurioCast</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">CurioCast</p>
+          <h1>A local-first media broker for a healthier brain diet.</h1>
+          <p class="lede" id="briefing">Loading today's briefing...</p>
+        </div>
+        <div class="hero-card">
+          <p class="hero-label">Background mode</p>
+          <div id="next-card" class="next-card">
+            <strong>Preparing next item...</strong>
+          </div>
+          <button id="next-button" class="primary-button">Open Next</button>
+        </div>
+      </section>
+
+      <section class="panel settings">
+        <div class="panel-header">
+          <h2>Settings</h2>
+          <button id="regenerate-button" class="secondary-button">Regenerate Queue</button>
+        </div>
+        <label>
+          Randomness %
+          <input id="randomness-input" type="range" min="5" max="30" step="1" value="15" />
+          <span id="randomness-value">15%</span>
+        </label>
+        <label class="toggle">
+          <input id="background-input" type="checkbox" />
+          Strictly background-friendly
+        </label>
+        <label>
+          Queue length
+          <input id="length-input" type="range" min="6" max="16" step="1" value="10" />
+          <span id="length-value">10 items</span>
+        </label>
+      </section>
+
+      <section class="grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Today's Queue</h2>
+            <span id="queue-summary" class="chip">0 items</span>
+          </div>
+          <div id="queue-list" class="queue-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Sources</h2>
+            <span id="source-count" class="chip">0</span>
+          </div>
+
+          <form id="source-form" class="source-form">
+            <input id="source-name" type="text" placeholder="Source name" required />
+            <select id="source-type">
+              <option value="rss">RSS / articles</option>
+              <option value="podcast_rss">Podcast RSS</option>
+              <option value="youtube_rss">YouTube feed URL</option>
+              <option value="watch_later">Watch later list</option>
+            </select>
+            <textarea id="source-url" rows="3" placeholder="Feed URL or pasted URLs (one per line)" required></textarea>
+            <button class="primary-button" type="submit">Add source</button>
+          </form>
+
+          <div id="source-list" class="source-list"></div>
+        </section>
+      </section>
+
+      <section class="grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Stats</h2>
+          </div>
+          <div id="stats-grid" class="stats-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="queue-item-template">
+      <article class="queue-item">
+        <div class="queue-main">
+          <div class="queue-topline">
+            <span class="bucket"></span>
+            <span class="source"></span>
+            <span class="duration"></span>
+          </div>
+          <h3 class="title"></h3>
+          <p class="rationale"></p>
+        </div>
+        <div class="actions">
+          <a class="play-link primary-button" target="_blank" rel="noreferrer">Play</a>
+          <button data-event="skipped" class="ghost-button">Skip</button>
+          <button data-event="liked" class="ghost-button">Like</button>
+          <button data-event="disliked" class="ghost-button">Dislike</button>
+          <button data-event="saved" class="ghost-button">Save</button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="/assets/app.js"></script>
+  </body>
+</html>
